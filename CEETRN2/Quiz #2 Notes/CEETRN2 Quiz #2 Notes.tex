@@ -1,0 +1,376 @@
+\documentclass[a4paper]{article}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{indentfirst}
+\usepackage[numbers]{natbib}
+\usepackage[labelsep=period, labelfont=bf]{caption}
+\usepackage{chngcntr} \counterwithin{figure}{section}
+\usepackage{enumitem}
+
+\begin{filecontents*}{references.bib}
+	@book{electronicdevicesandciruittheory,
+		author = {Robert Boylestad and Louis Nashelsky},
+		year = {2012},
+		title = {Electronic Devices and Circuit Theory},
+		publisher = {Pearson},
+		edition = {11th}
+	}
+
+	@book{theartofelectronics,
+		author = {Paul Horowitz and Winfield Hill},
+		year = {2015},
+		title = {The Art of Electronics},
+		publisher = {Cambridge University Press},
+		edition = {3rd}
+	}
+\end{filecontents*}
+
+\title{CEETRN2 Quiz \#2 Notes}
+\author{Paul John Placer}
+\date{July 2026}
+
+\begin{document}
+	\maketitle
+	
+	\section{BJT $|$ DC Analysis}
+		\subsection{BJT as a Switch}
+			We want to design the system below such that an input \qtyrange[range-units=single,range-phrase=--]{0}{1}{\volt} square wave will produce a \qtyrange[range-units=single,range-phrase=--]{0}{5}{\volt} inverted square wave output. $V_{cc} = \qty{5}{\volt}$
+			\begin{figure}[h]
+				\includegraphics[scale=0.375]{images/bjt_switch.jpg}
+				\centering
+			\end{figure}
+
+			Recall that for a BJT to operate in its saturation region, $V_{CE}$ is small, typically \qtyrange[range-units=single,range-phrase=--]{0.2}{0.4}{\volt} (ideally \qty{0}{\volt}). Assuming the BJT is saturated:
+			\begin{align*}
+				R_C = \frac{V_{cc}}{I_{C, sat}} && I_B = \frac{I_{C, sat}}{\beta_{DC}} && R_B = \frac{V_{in} - \qty{0.7}{\volt}}{I_B}
+			\end{align*}
+
+			If $\beta$ is not given, use the \textbf{minimum value} listed in the datasheet for your calculations; you can even go further and \textbf{halve} this value. In line with this, choose the \textbf{closest lower-valued resistor} for your calculated $R_B$ (a higher-valued resistor would decrease $I_B$). These ensure that $I_B$ will always be enough, \textbf{ ensuring the BJT will always be saturated} even if its $\beta$ changes. \medbreak
+
+			\textbf{But why not just make $I_B$ a very large value?} Well, it may be that the input source can only output a limited amount of current.
+
+			\clearpage
+			\subsubsection{Example}
+				Determine $R_B$ and $R_C$ for the transistor inverter below if $I_{C, sat} = \qty{10}{\milli\ampere}$ and $\beta$ = 250.
+				\begin{figure}[h]
+					\includegraphics[scale=0.375]{images/bjt_switch-example.jpg}
+					\centering
+				\end{figure}
+
+				\textbf{Solution}: To solve for $R_B$, you need $I_B$:
+				\begin{gather*}
+					I_B = \frac{\qty{10}{\milli\ampere}}{250} = \qty{40}{\micro\ampere} \\
+					R_B = \frac{\qty{10}{\volt} - \qty{0.7}{\volt}}{\qty{40}{\micro\ampere}} = \qty{232.5}{\kilo\ohm} \\
+					R_C = \frac{\qty{10}{\volt}}{\qty{10}{\milli\ampere}} = \qty{1}{\kilo\ohm}
+				\end{gather*}
+
+				Since a \qty{232.5}{\kilo\ohm} resistor does not exist, choose the closest lower $R_B$ (\qty{230}{\kilo\ohm}).
+	
+	\clearpage
+	\section{BJT $|$ AC Analysis}
+		\subsection{Signal amplification}
+			Increasing the power of an AC signal is called \textbf{amplification}, done with the use of an amplifier.
+			
+			A "good" amplifier has high voltage gain, high input impedance, low output impedance, and high bandwidth (can amplify (almost) any frequency).
+			\begin{figure}[h]
+				\includegraphics[scale=0.4]{images/ac-amplifier.jpg}
+				\centering
+				\caption{Simplified diagram of an amplifier.}
+			\end{figure}
+
+			From this diagram, we can see how input and output impedance can affect the output of the amplifier (\textbf{loading effect}). By \textbf{voltage division}, the actual magnitude of the input received by the amplifier is calculated as:
+			\[V_{in} = V_1\frac{Z_{in}}{R_S + Z_{in}}\]
+
+			This is why an amplifier should have \textbf{high $Z_{in}$ (ideally infinite)}. Similarly, for the actual output magnitude received by the load:
+			\[V_{L} = V_{amp}\frac{R_L}{Z_{out} + R_L}\]
+
+			Based on this, an amplifier should have \textbf{low $Z_{out}$ (ideally zero)} so that the amplified output the load receives is not attenuated.
+
+		\subsection{Transistor equivalent model}
+			A \textbf{model} is an \textbf{equivalent circuit} that represents the AC characteristics of the transistor by \textbf{using circuit elements to approximate its behavior}. The two most popular models are the \textbf{Hybrid-$\pi$ model} and the \textbf{$r_e$ model}.
+
+			\subsubsection{Hybrid-$\pi$ model}
+				This model is most useful for \textbf{high-frequency} AC analysis. At lower frequencies, the $r_e$ model can be used instead.
+
+			\subsubsection{$r_e$ model (common-emitter)}
+				This model uses a \textbf{diode} and a \textbf{current source} to approximate the BJT's behavior since BJTs are current-controlled devices. Some disadvantages of this model are its sensitivity to the DC level and its inaccuracy in higher-frequency operation of BJTs.
+				
+				\begin{figure}[h]
+					\includegraphics[scale=0.6]{images/re-model_diode.jpg}
+					\centering
+					\caption{The $r_e$ model, common-emitter config.}
+				\end{figure}
+				\begin{figure}[h]
+					\includegraphics[scale=0.55]{images/re-model_diode-replaced.jpg}
+					\centering
+					\caption{Diode replaced with its equivalent AC resistance $r_e$.}
+				\end{figure}
+
+				\textbf{Relevant equations}:
+				\begin{gather*}
+					I_e = (\beta + 1)I_b \approx \beta Ib \\
+					r_e = \frac{\qty{26}{\milli\volt}}{I_e} \\
+					\text{Input impedance}: Z_i = \beta r_e \\
+					\text{Output impedance}: Z_o \approx \qty[parse-numbers=false]{\infty}{\ohm} \\
+					\text{Voltage gain}: A_v = -\frac{R_L}{r_e} \\
+					\text{Current gain}: \left. A_I = \beta \right]_{r_o = \infty}\\
+				\end{gather*}
+		
+		\subsection{Common-emitter amplifier}
+			The common-emitter amplifier exhibits high voltage and current gain. Its output signal is 180$^\circ$ out-of-phase with the input signal.
+
+			\subsubsection{CE amplifier DC analysis}
+				DC analysis is still necessary here to determine the \textbf{DC operating point} of the BJT, to know if the BJT is \textbf{not saturated} and thus is actually amplifying.
+				\begin{figure}[h]
+					\includegraphics[scale=0.45]{images/ce-amplifier.png}
+					\centering
+					\caption{Common-emitter amplifier.}
+				\end{figure}
+
+				Recall that in DC, since $X_C$ at $f = \qty{0}{\hertz}$ is infinite, capacitors are treated as open circuits. Thus, the DC equivalent of the CE amplifier:
+				\begin{figure}[h]
+					\includegraphics[scale=0.4]{images/ce-amplifier_dc-equivalent.jpg}
+					\centering
+					\caption{DC equivalent of the given CE amplifier in Figure 2.4.}
+				\end{figure}
+
+				From this, we can see that the methods for DC analysis on the CE amplifier are identical with dealing with a \textbf{voltage-divider bias circuit}.
+
+				Performing DC analysis on this circuit, check first if approximate analysis can be used:
+				\begin{align*}
+					150 \cdot \qty{560}{\ohm} &\geq 10 \cdot \qty{6.8}{\kilo\ohm} \\
+						  \qty{84}{\kilo\ohm} &\geq \qty{68}{\kilo\ohm}
+				\end{align*}
+
+				Since approximate analysis is viable:
+				\begin{align*}
+					V_B &= \qty{12}{\volt}\frac{\qty{6.8}{\kilo\ohm}}{\qty{22}{\kilo\ohm} + \qty{6.8}{\kilo\ohm}} \\
+						&= \qty{2.833}{\volt}
+				\end{align*}
+
+				Solving for $V_{CE}$:
+				\begin{align*}
+					V_E &= \qty{2.833}{\volt} - \qty{0.7}{\volt} \\
+					    &= \qty{2.133}{\volt} \\
+					I_E &= \frac{\qty{2.133}{\volt}}{\qty{560}{\ohm}} \\
+						&= \qty{3.81}{\milli\ampere} \\
+					I_C &\approx \qty{3.81}{\milli\ampere} \\
+					V_C &= \qty{12}{\volt} - \qty{3.81}{\milli\ampere} \cdot \qty{1}{\kilo\ohm} \\
+						&= \qty{12}{\volt} - \qty{3.81}{\volt} \\
+						&= \qty{8.19}{\volt} \\
+					V_{CE} &= \qty{8.19}{\volt} - \qty{2.133}{\volt} \\
+						   &= \qty{6.057}{\volt}
+				\end{align*}
+				
+				Based on this obtained $V_{CE}$ value, the BJT is definitely in the active region. With this, we can now proceed to AC analysis.
+				
+			\subsubsection{CE amplifier AC analysis}
+				For simplification, the AC equivalent circuit replaces capacitors with shorts since AC easily passes through them. Power supplies are also shorts to ground:
+				\begin{figure}[h]
+					\includegraphics[scale=0.5]{images/ce-amplifier_ac-equivalent.jpg}
+					\centering
+					\caption{AC equivalent of the given CE amplifier in Figure 2.4.}
+				\end{figure}
+
+				Notice the \textbf{emitter is shorted} because $R_E$ is in parallel with $C_2$ in the original circuit, and \textbf{$R_1$ and $R_C$ are connected to AC ground} ($V_{CC}$ in the original circuit). From this equivalent circuit, analyzing the AC input:
+				\begin{figure}[h]
+					\includegraphics[scale=0.5]{images/ce-amplifier_ac-equivalent-input.jpg}
+					\centering
+					\caption{Equivalent base circuit of the AC equivalent.}
+				\end{figure}
+
+				Remember that $R_{in(base)} = \beta_{ac} \cdot r_e$, where $r_e = \frac{\qty{26}{\milli\volt}}{I_e}$. From the circuit above, we can see that:
+				\begin{gather*}
+					Z_{in} = R_1 \parallel R_2 \parallel R_{in(base)} \\
+					V_{in} = \frac{Z_{in}}{R_S + Z_{in}}
+				\end{gather*}
+
+				\begin{figure}[h]
+					\includegraphics[scale=0.4]{images/ce-amplifier_ac-equivalent-output.jpg}
+					\centering
+					\caption{Input and output voltages of the AC equivalent.}
+				\end{figure}
+				
+				For the output ($R_L = \qty[parse-numbers=false]{\infty}{\ohm}$ if there is no load):
+				\[Z_{out} = R_C \parallel R_L\]
+
+				Voltage gain is simply the ratio of the output voltage and AC input voltage, and since $I_C \approx I_E$:
+				\begin{align*}
+					A_v &= \frac{V_{out}}{V_{in}} = \frac{V_o}{V_b} \\
+					A_v	&= \frac{\Delta i_c R_C}{\Delta i_e r_e} \approx \frac{\Delta i_c R_C}{\Delta i_c r_e} \\
+						&= \frac{R_C}{r_e}
+				\end{align*}
+
+				Taking the \textbf{attenuation} from the AC supply internal resistance and input resistance into consideration is included in the overall gain:
+				\begin{align*}
+					A'_v &= A_v\frac{V_b}{V_s} \\
+					A'_v &= A_v\frac{R_{in(total)}}{R_s + R_{in(total)}}
+				\end{align*}
+			
+			\clearpage
+			\subsubsection{AC analysis exercise}
+				For this circuit, obtain $I_E$, $r_e$, $Z_{in}$, $Z_{out}$, $A_v$, and $A_i$:
+				\begin{figure}[h]
+					\includegraphics[scale=0.5]{images/ce-amplifier_exercise.jpg}
+					\centering
+				\end{figure}
+
+				\textbf{Solution}: Taking the DC equivalent of the circuit (this was already done):
+				\begin{align*}
+					V_E &= \qty{12}{\volt}\frac{\qty{6.8}{\kilo\ohm}}{\qty{22}{\kilo\ohm} + \qty{6.8}{\kilo\ohm}} - \qty{0.7}{\volt} \\
+					    &= \qty{2.133}{\volt} \\
+					I_E &= \frac{\qty{2.133}{\volt}}{\qty{560}{\ohm}} \\
+						&= \qty{3.81}{\milli\ampere} \\
+					r_e &= \frac{\qty{26}{\milli\volt}}{\qty{3.81}{\milli\ampere}} \\
+						&= \qty{6.83}{\ohm}
+				\end{align*}
+
+				Moving on to the AC equivalent:
+				\begin{align*}
+					R_{in(base)} &= 160 \cdot \qty{6.83}{\ohm} \\
+								 &= \qty{1092}{\ohm} \\
+						  Z_{in} &= \qty{22}{\kilo\ohm }\parallel \qty{6.8}{\kilo\ohm }\parallel \qty{1092}{\ohm} \\
+								 &= \qty{902.3}{\ohm} \\
+						 Z_{out} &= \qty{1}{\kilo\ohm} \parallel \qty[parse-numbers=false]{\infty}{\ohm} \\
+						 		 &= \qty{1}{\kilo\ohm} \\
+							 A_v &= \frac{\qty{1}{\kilo\ohm}}{\qty{6.83}{\ohm}} \\
+							 	 &= 146.41
+				\end{align*}
+
+				If the input has a source resistance $R_S = \qty{50}{\ohm}$:
+				\begin{align*}
+					A'_v &= 146.41\frac{\qty{902.3}{\ohm}}{\qty{50}{\ohm} + \qty{902.3}{\ohm}} \\
+						&= 138.72
+				\end{align*}
+
+				\textbf{Note}: If you simulate this circuit with an input signal at \qty{1}{\kilo\hertz}, the $A_v$ would be around 40, very far from the computed value of 146.41. \textbf{Why?}
+
+				There is a \qty{10}{\micro\farad} capacitor in parallel with $R_E = \qty{560}{\ohm}$. The AC analysis calculation for the voltage gain assumes that capacitors are shorts, so the emitter is shorted to ground. But we know that \textbf{in AC, capacitors have impedance}; at \qty{1}{\kilo\hertz}, for the \qty{10}{\micro\farad} capacitor:
+				\begin{align*}
+					Z_C &= \frac{1}{2\pi \cdot \qty{1}{\kilo\hertz} \cdot \qty{10}{\micro\farad}} \\
+						&= \qty{15.92}{\ohm}
+				\end{align*}
+
+				This impedance is in series with the $r_e$, so the corrected $A_v$ calculation:
+				\begin{align*}
+					A_v &= \frac{\qty{1}{\kilo\ohm}}{\qty{6.83}{\ohm} + \qty{15.92}{\ohm}} \\
+						&= 43.96
+				\end{align*}
+				
+		\subsection{BJT amplifier performance}
+			A good amplifier must also have \textbf{low distortion and high fidelity}. An ideal amplifier simply multiplies (amplifies) the input by some constant while \textbf{retaining its original shape}.
+
+			\subsubsection{Total harmonic distortion}
+				Total harmonic distortion (THD) is used to \textbf{quanitfy} a signal's distortion. It is defined as the \textbf{ratio} between the total RMS amplitude of all harmonics and the amplitude of the fundamental frequency $f$:
+				\[THD = \frac{\sqrt{V_2^2 + V_3^2 + V_4^2 + ... + V_n^2}}{V_f}\]
+
+				\begin{figure}[h]
+					\includegraphics[scale=0.5]{images/amplifier_even-harmonics.jpg}
+					\centering
+					\caption{Fourier analysis of a signal with even harmonics.}
+				\end{figure}
+
+				A signal's fundamental frequency and harmonics can be obtained using Fourier analysis. \textbf{Even harmonics} (amplitudes of $2f$, $4f$, $6f$, etc.) will cause the signal to become \textbf{asymmetrical}, while \textbf{odd harmonics} keep the signal \textbf{symmetrical} (second half of the period is an inverted copy of the the first).
+		
+	\section{(Junction) Field-Effect Transistor}
+		FETs are divided into junction FETs (JFETs), depletion mode MOSFETs, and enhancement mode MOSFETs.
+
+		These devices are named as such because their \textbf{current is controlled by an electric field} created by an input voltage, unlike BJTs whose current is controlled by an input current. FETs are also known as \textbf{unipolar transistors}; their conduction relies on only one type of charge carrier: electrons or holes.
+		\begin{figure}[h]
+			\includegraphics[scale=0.45]{images/bjt-vs-jfet.jpg}
+			\centering
+			\caption{BJTs and JFETs have similar terminals.}
+		\end{figure}
+
+		\subsection{(N-type) JFET operation}
+			\begin{figure}[h]
+				\includegraphics[scale=0.42]{images/jfet.jpg}
+				\centering
+				\caption{Construction of a JFET.}
+			\end{figure}
+
+			JFETs consist of a piece of high-resistivity semiconductor which constitutes a \textbf{channel} for the majority carrier flow. Current flows through this channel between two ohmic contacts: the \textbf{source} and the \textbf{drain}.
+
+			\begin{figure}[h]
+				\includegraphics[scale=0.5]{images/jfet_id-vs-vds.jpg}
+				\centering
+				\caption{JFET operating regions.}
+			\end{figure}
+
+
+			Note that \textbf{$I_D$ is the same as $I_{DS}$}. As $V_{DS}$ increases, $I_D$ increases while the depletion regions widen. This happens up until the pinch-off voltage $V_p$, where increasing $V_{DS}$ no longer increases because \textbf{the depletion regions come in contact with each other and pinch the conductive channel closed}.
+			
+			\begin{figure}[h]
+				\includegraphics[scale=0.55]{images/jfet_ohmic-region.jpg}
+				\centering
+				\caption{The family of curves of the ohmic region.}
+			\end{figure}
+
+			In the \textbf{ohmic region} ($V_{DS} < V_p$), the JFET acts like a \textbf{voltage-controlled resistor}: $R_{DS} = \frac{V_{DS}}{I_D}$. The slope of the ohmic region's "curve" is determined by $V_{GS}$; it is highest at $V_{GS} = \qty{0}{\volt}$ and lowers as $V_{GS}$ becomes more negative. The \textbf{drain resistance} at any particular level of $V_{GS}$ can be calculated ($r_0$ is the drain resistance at $V_{GS} = \qty{0}{\volt}$):
+			\[r_D = \frac{r_0}{(1 - \frac{V_{GS}}{V_p})^2}\]
+
+			In the \textbf{saturation region ($V_{DS} > V_p$)}, $I_{DS}$ can be calculated with the Shockley equation:
+			\[I_{DS} = I_{DSS}(1 - \frac{V_{GS}}{V_{GS(off)}})^2\]
+
+			where $I_{DSS}$ is the drain current at $V_{GS} = \qty{0}{\volt}$ and $V_{GS(off)}$ is defined as $-V_p$: the $V_{GS}$ where the channel is "pinched off", \textbf{making $I_D$ almost zero} (this is also called the \textbf{cutoff voltage}).
+
+		\subsection{JFET as an amplifier}
+			\begin{figure}[h]
+				\includegraphics[scale=0.5]{images/jfet_ids-vs-vgs.jpg}
+				\centering
+				\caption{Transconductance curve of a JFET.}
+			\end{figure}
+
+			Despite having a linear ohmic region, the JFET is also a \textbf{nonlinear} amplifier because the input to be amplified is $V_{GS}$, not $V_{DS}$. Since it is also nonlinear, expect the output to have (pretty bad) distortion. 
+			
+			When used as an amplifier, $V_{DS}$ is kept constant and large ($V_{DS} > V_p$). Do note that a JFET's amplification factor is typically \textbf{significantly less than that of a BJT}, usually around 10 to 20.
+
+			\subsubsection{Plotting the transconductance curve}
+				To plot the transconductance curve for a given JFET:
+				\begin{itemize}[itemsep=1pt]
+					\item Plot a point that corresponds to value of $V_{GS(off)}$.
+					\item Plot a point that corresponds to value of $I_{DSS}$.
+					\item Select 3 or more values of $V_{GS}$ between \qty{0}{\volt} and $V_{GS(off)}$. For each value of $V_{GS}$, determine the corresponding value of $I_D$ using the Shockley equation.
+					\item Plot the point from (3) and connect all the plotted point with a smooth curve.
+				\end{itemize} \vspace{1.5em}
+
+				\begin{figure}[h]
+					\includegraphics[scale=0.55]{images/jfet_transconductance-curve.jpg}
+					\centering
+				\end{figure}
+		
+		\clearpage
+		\subsection{JFET biasing circuits}
+			\subsubsection{Gate bias}
+				Determine the Q-point values for the gate biasing circuit if $V_{GG} = \qty{-0.5}{\volt}$, $V_{GS(off)} = \qty{-7}{\volt}$, $I_{DSS} = \qty{9}{\milli\ampere}$, $V_{DD} = \qty{5}{\volt}$, and $R_D = \qty{500}{\ohm}$.
+				\begin{figure}[h]
+					\includegraphics[scale=0.6]{images/jfet_gate-bias.jpg}
+					\centering
+				\end{figure}
+
+				\textbf{Solution}: Using the Shockley equation for $I_D$:
+				\begin{align*}
+					   I_D &= \qty{9}{\milli\ampere}(1 - \frac{\qty{-0.5}{\volt}}{\qty{-7}{\volt}})^2 \\
+						   &= \qty{7.76}{\milli\ampere} \\
+					V_{DS} &= \qty{5}{\volt} - \qty{7.76}{\milli\ampere} \cdot \qty{500}{\ohm} \\
+						   &= \qty{1.12}{\volt}
+				\end{align*}
+
+				Notice that there is a gate resistor $R_G$ in the schematic, but it has no given value. This is because its value is actually \textbf{irrelevant} in this circuit's bias and it is only there since \textbf{FETs have very high input impedance}, $R_G$ does not have any current flowing through it, thus no voltage drop. Thus, $V_G = V_{GG}$, and since the gate is shorted, $V_{GS} = V_G$.
+			
+			\subsubsection{Self-bias}
+				Determine the Q-point values for the self-biasing circuit if $V_{GS(off)} = \qty{-8}{\volt}$, $I_{DSS} = \qty{16}{\milli\ampere}$, $V_{DD} = \qty{10}{\volt}$, $R_D = \qty{500}{\ohm}$, $R_S = \qty{500}{\ohm}$, and $R_G = \qty{1}{\mega\ohm}$.
+				\begin{figure}[h]
+					\includegraphics[scale=0.6]{images/jfet_gate-bias.jpg}
+					\centering
+				\end{figure}
+
+				\textbf{Solution}: Notice that there is no $V_{GG}$ here:
+
+	\clearpage
+	\nocite{*}
+	\bibliographystyle{apalike-numeric}
+	\bibliography{references}
+\end{document}

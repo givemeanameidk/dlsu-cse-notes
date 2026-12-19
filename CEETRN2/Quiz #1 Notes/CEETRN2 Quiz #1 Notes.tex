@@ -1,0 +1,485 @@
+\documentclass[a4paper]{article}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{indentfirst}
+\usepackage[numbers]{natbib}
+\usepackage[labelsep=period, labelfont=bf]{caption}
+\usepackage{chngcntr} \counterwithin{figure}{section}
+\usepackage{circuitikz}
+\usepackage{lipsum}
+
+\begin{filecontents*}{references.bib}
+	@book{electronicdevicesandciruittheory,
+		author = {Robert Boylestad and Louis Nashelsky},
+		year = {2012},
+		title = {Electronic Devices and Circuit Theory},
+		publisher = {Pearson},
+		edition = {11th}
+	}
+
+	@book{theartofelectronics,
+		author = {Paul Horowitz and Winfield Hill},
+		year = {2015},
+		title = {The Art of Electronics},
+		publisher = {Cambridge University Press},
+		edition = {3rd}
+	}
+\end{filecontents*}
+
+\title{CEETRN2 Quiz \#1 Notes}
+\author{Paul John Placer}
+\date{June 2026}
+
+% \setcounter{section}{-1}
+
+\begin{document}
+	\maketitle
+
+	% \section{Recall: Semiconductors}
+		
+	\section{Diodes I}
+		\begin{figure}[h]
+			\includegraphics[scale=0.25]{images/diode.png}
+			\centering
+			\caption{Diode.}
+		\end{figure}
+		The diode is an electronic device that acts as a \textbf{one-way valve for current}. It allows electricity to flow in only one direction while blocking it in the reverse. It has two terminals: the \textbf{anode (p-side)} and the \textbf{cathode (n-side)}.
+
+		Being a semiconductor, the diode is a \textbf{nonlinear device}; unlike the resistor whose resistance remains constant regardless of the voltage and current, producing a straight diagonal line for its $V$-$I$ graph, when the diode's required  voltage drop in forward bias is met, its resistance decreases significantly as the voltage $V_d$ applied to it is slightly increased; this can be seen in its characteristic exponential $V$-$I$ curve.
+		\begin{figure}[h]
+			\includegraphics[scale=0.7]{images/diode_graph.png}
+			\centering
+			\caption{Diode $V$-$I$ curve.}
+		\end{figure}
+		
+		\subsection{Operating regions}
+			\subsubsection{Forward bias}
+				When \textbf{positive voltage} is applied to the diode's anode, the majority carriers are pushed toward the PN junction and the width of the depletion layer is reduced, lowering the potential barrier and \textbf{allowing current to flow freely}. 	In actual diodes, applied voltage must be greater than the diode's forward voltage drop for current to flow: for Si diode $V_F = \qty{0.7}{\volt}$, for Ge diode $V_F = \qty{0.3}{\volt}$.
+			\subsubsection{Reverse bias}
+				When \textbf{negative voltage} is applied to the diode's cathode, majority carriers are pulled away from and minority carriers are pushed toward the PN junction, widening the depletion region; only very minimal leakage current from the minority carriers to flow, practically making the diode an \textbf{insulator}. This \textbf{leakage current} can be seen in Figure 1.2, where the current in reverse bias is not zero. \textbf{Si diodes have lower leakage current than Ge diodes.}
+			\subsubsection{Breakdown}
+				When voltage applied to the diode in reverse bias exceeds a certain threshold, the minority carriers gain enough kinetic energy to knock loose electrons when colliding with other atoms. This causes a rapid multiplication of free carriers, causing the diode to suddenly \textbf{conduct (massive) current despite being in reverse bias}. This can be observed to be around $\sim\qty{90}{\volt}$ in Figure 1.2.
+		\subsection{Equivalent resistance}
+			\subsubsection{DC/Static resistance}
+				Resistance at the DC operating point (\textbf{quiescent point or Q-point}):
+				\[r_D = \frac{V_D}{I_D}\]
+			\subsubsection{AC/Dynamic resistance}
+				Change in voltage over current in the Q-point:
+				\[r_D = \frac{\Delta V_D}{\Delta I_D} = \frac{\qty{26}{\milli\volt}}{I_D}\]
+			\subsubsection{Average AC resistance}
+				Resistance determined by the straight line drawn between two points on the diode's characteristic curve established by $max(V_{in})$ and $min(V_{in})$:
+				\[\left. r_D = \frac{\Delta V_D}{\Delta I_D}\right]_{pt-pt}\]
+		\subsection{Diode models}
+			\subsubsection{Model I: Ideal Diode}
+				An ideal diode conducts in forward bias \textbf{without a forward voltage drop}; $V_F = \qty{0}{\volt}$. It also fully conducts current without following a curved V-I graph; as long as $V > \qty{0}{\volt}$, it allows infinite current flow. In reverse bias, it can block current flow \textbf{without any breakdown} regardless of the applied reverse voltage and \textbf{does not have leakage current}.
+			\subsubsection{Model II: Constant Voltage Drop}
+				The diode is modeled as an ideal diode in series with a DC voltage source whose voltage is the diode's $V_F$.
+
+				\begin{figure}[h]
+					\includegraphics[scale=0.5]{images/diode_model-ii.png}
+					\centering
+					\caption{Model II of the (Si) diode and its characteristic.}
+				\end{figure}
+			\subsubsection{Model III: Simplified Piecewise Linear Approximation}
+				The diode is modeled as an ideal diode in series with the diode's $V_F$ and $r_D$. Note the diode's characteristic curve being simplified into a rising straight line that starts exactly at the diode's $V_F$:
+
+				\begin{figure}[h]
+					\includegraphics[scale=0.9]{images/diode_model-iii.png}
+					\centering
+					\caption{Model III of the (Si) diode and its simplified characteristic.}
+				\end{figure}
+
+		\subsection{Load line analysis}
+			The load of a circuit determines the point or the region of operation of a device. This method is done by drawing a line against the characteristic curve of the device using the \textbf{max voltage and current} points on the $x$ and $y$ axes. The \textbf{intersection point} gives the device's point of operation (Q-point). \vspace{3em}
+
+			\textbf{Ex}. Determine $V_{DQ}$ and $I_{DQ}$:
+			\begin{figure}[h]
+				\includegraphics[scale=0.7]{images/diode_load-line-example.png}
+				\centering
+			\end{figure}
+
+			\textbf{Solution}: Max current through the diode happens when the diode conducts without dropping voltage, and max voltage across the diode happens when it is not conducting. Thus, the points that we will use for load line analysis:
+
+			\begin{align*}
+				I = \frac{\qty{10}{\volt}}{\qty{1}{\kilo\ohm}} \\
+				V = \qty{10}{\volt}
+			\end{align*}
+
+			Plotting these points on the given characteristic curve of the diode:
+			\begin{figure}[h]
+				\includegraphics[scale=0.75]{images/diode_load-line-soln.png}
+				\centering
+			\end{figure}
+
+			At the intersection of the line formed by the points of max voltage and current and the diode's curve, $V_{DQ}= \qty{0.78}{\volt}$ and $I_{DQ} = \qty{9.25}{\milli\ampere}$.
+
+		\subsection{Analyzing circuits with diodes}
+			To analyze circuits with diodes, one of the three diode models must be used to model the diode's operation. Unless specified, assume that the given diode circuit is to be analyzed using Model II, with $V_F = \qty{0.7}{\volt}$ for Si diodes and $V_F = \qty{0.3}{\volt}$ for Ge diodes.
+
+			\subsubsection{Series config. \#1}
+				Determine $I_D$, $V_o$, and $V_{D_2}$:
+				\begin{figure}[h]
+					\includegraphics[scale=0.3]{images/diode_series1.png}
+					\centering
+				\end{figure}
+
+				\textbf{Solution}: Notice the right diode is in reverse bias, so this is an open circuit:
+				\[I_D = I_R = \qty{0}{\ampere}\]
+
+				Consequently,
+				\begin{align*}
+					V_o &= V_{\qty{5.6}{\kilo\ohm}} \\
+						&= I_R \cdot \qty{5.6}{\kilo\ohm} \\
+						&= \qty{0}{\ampere} \cdot \qty{5.6}{\kilo\ohm} \\
+						&= \qty{0}{\volt}
+				\end{align*}
+
+				The diodes are Si diodes, so their $V_F$ is $\qty{0.7}{\volt}$. The left diode is in forward bias, so it drops the source voltage. Current cannot flow through the right diode so it does not drop the voltage; the voltage remains the same after the drop from the left diode:
+				\begin{align*}
+					V_{D_2} &= V_s - V_{F_D} \\
+							&= \qty{12}{\volt} - \qty{0.7}{\volt} \\
+							&= \qty{11.3}{\volt}
+				\end{align*}
+
+			\subsubsection{Parallel config. \#1}
+				Determine $I_1$, $V_{D_1}$, $V_{D_2}$, and $V_o$:
+				\begin{figure}[h]
+					\includegraphics[scale=0.55]{images/diode_parallel1.png}
+					\centering
+				\end{figure}
+
+				% \textbf{Solution}: (Optionally) redraw the diodes, following Model II:
+				% \begin{figure}[h]
+				% 	\includegraphics[scale=0.51]{images/diode_parallel1.png}
+				% 	\centering
+				% \end{figure} \vspace{2em}
+
+				% Note that both diodes are identical Si diodes. With the redrawn diagram, it becomes clear that $I_1$ can be solved for by applying KVL on the left loop:
+
+				\textbf{Solution}: Note that both diodes are identical Si diodes and are in parallel. Remember that in Model II, a diode is modeled as an ideal diode in series with a voltage source representing its $V_F$. With these in mind, it becomes clear that $I_1$ can be solved for by applying KVL on the leftmost loop:
+				\begin{gather*}
+					-10 + 330I_1 + 0.7 = 0 \\
+					330I_1 = 9.3 \\
+					I_1 \approx \qty{28.18}{\milli\ampere}
+				\end{gather*}
+
+				Since both diodes are identical, the current entering their parallel network splits equally, thus:
+				\[I_{D_1} = I_{D_2} = \qty{14.09}{\milli\ampere}\]
+
+				Once a diode is active, its voltage stays constant, and since parallel branches have equal voltage, it locks/"clamps" the voltage of each branch to its $V_F$:
+				\begin{gather*}
+					 V_{D_1} = V_{D_2} = \qty{0.7}{\volt} \\
+					 V_o = \qty{0.7}{\volt}
+				\end{gather*}
+				
+			\subsubsection{Parallel config. \#2}
+				Determine the current $I$:
+				\begin{figure}[h]
+					\includegraphics[scale=0.58]{images/diode_parallel2.png}
+					\centering
+				\end{figure}
+
+				\textbf{Solution}: For clarity, $E_1$ and $E_2$ can be drawn as voltage sources with their positive side facing into to the rest of the circuit. Note that $E_1$ supplies a larger voltage than $E_2$, so the current will flow from its direction (left-to-right); current will only flow through $D_1$'s branch. Applying KVL:
+				\begin{gather*}
+					-20 + 2.2kI + 0.7 + 4 = 0 \\
+					2.2kI = 16.7 \\
+					I \approx \qty{6.95}{\milli\ampere}
+				\end{gather*}
+			\subsubsection{Parallel config. \#3}
+				Determine $I_1$, $I_2$, and $I_{D_2}$:
+				\begin{figure}[h]
+					\includegraphics[scale=0.55]{images/diode_parallel3.png}
+					\centering
+				\end{figure}
+
+				\textbf{Solution}: Determine $I_2$ first since it is the current splitting between the parallel branches. Applying KVL:
+				\begin{gather*}
+					-20 + 0.7 + 0.7 + 5.6kI_2 = 0 \\
+					5.6kI_2 = 18.6 \\
+					I_2 \approx \qty{3.32}{\milli\ampere}
+				\end{gather*}
+				
+				Since $D_2$ and $R_1$ are in parallel, both branches have the same voltage drop; $V_{R_1} = V_{D_2} = \qty{0.7}{\volt}$. Thus:
+				\begin{align*}
+					I_1 = \frac{\qty{0.7}{\volt}}{\qty{3.3}{\kilo\ohm}} \approx \qty{0.21}{\milli\ampere}
+				\end{align*}
+
+				By KCL, total current entering the parallel junction equals the total current exiting it, thus:
+				\begin{gather*}
+					I_2 = I_1 + I_{D_2} \\
+					\qty{3.32}{\milli\ampere} = \qty{0.21}{\milli\ampere} + I_{D_2} \\
+					I_{D_2} = \qty{3.11}{\milli\ampere}
+				\end{gather*}
+
+				\textbf{Important note!} What if $R_1$'s resistance is much lower, for example \qty{100}{\ohm}? Recomputing $I_1$ and $I_{D_2}$:
+				\begin{gather*}
+					I_2 = I_1 + I_{D_2} \\
+					\qty{3.32}{\milli\ampere} = \frac{\qty{0.7}{\volt}}{\qty{100}{\ohm}} + I_{D_2} \\
+					\qty{3.32}{\milli\ampere} = \qty{7}{\milli\ampere} + I_{D_2}
+				\end{gather*}
+
+				One of the branch currents ends up being larger than the current going in?! Obviously, this is not possible; this simply means the initial assumption that $D_2$'s voltage is \qty{0.7}{V} (and having met its $V_F$, current is thus flowing through said diode) is wrong.
+				
+				Voltage is directly proportional to resistance. Combining this with the fact that voltage in parallel branches is equal, this means that given the current entering the junction and the parallel diode's $V_F$, $R_1$'s resistance has a threshold below which the diode will not be active:
+				\begin{align*}
+					R_1 &\geq \frac{\qty{0.7}{V}}{\qty{3.32}{\milli\ampere}} \\
+					R_1 &\geq \qty{210.84}{\ohm}
+				\end{align*}
+
+				If $R_1$'s resistance goes below this threshold, $I_{D_2} = \qty{0}{\ampere}$, turning the circuit into a single series loop; $I_1 = I_2 = I_T$. For $R_1$ = \qty{100}{\ohm},
+				\begin{gather*}
+					-20 + 0.7 + 100I_T + 5.6kI_T = 0 \\
+					5.7kI_T = 19.3 \\
+					I_1 = I_2 \approx \qty{3.39}{\milli\ampere}
+				\end{gather*}
+
+				Notice that $V_{D_2} = V_{R_1} \approx \qty{0.34}{\volt}$, which confirms that $D_2$'s voltage is indeed lower than its $V_F$.
+
+		\subsection{Diode circuits}
+			(Sorry tinamad na ako dito)
+
+	\section{Diodes II}
+		\subsection{Zener diodes}
+			\begin{center}
+				\scalebox{0.75}{\begin{tikzpicture}[transform shape]
+					% Paths, nodes and wires:
+					\draw (-2, -0) to[full ZZener diode] (2, -0);
+				\end{tikzpicture}}
+				\captionof{figure}{Zener diode.}
+			\end{center}
+			
+			Zener diodes are intended to \textbf{operate safely in the breakdown region}, unlike regular diodes that will dissipate massive power as heat and burn up in this region due to the massive surge of current. In forward bias, they act as regular diodes, but in reverse bias, they have a rated breakdown voltage that is much lower than that of regular diodes, called the \textbf{Zener voltage $V_Z$}.
+
+			Zener diodes are used to get \textbf{reasonably regulated DC voltage} when the input voltage and load resistance vary. This is achieved by passing controlled current through the Zener diode in the breakdown region.
+
+			\subsubsection{Voltage regulator circuit}
+			\begin{figure}[h]
+				\includegraphics[scale=0.55]{images/zener_voltage-regulator.png}
+				\centering
+				\caption{Zener diode voltage regulator circuit.}
+			\end{figure}
+
+			To find the Q-point of the Zener diode, first \textbf{convert the linear portion} of the regulator circuit to its \textbf{Thevenin equivalent} with the diode as the load; this is to simplify the rest of the circuit into a single load component with respect to the diode for calculating the Q-point. Then, with the linear portion of the circuit Thevenized, write the KVL equation in the counterclockwise direction (since the Zener diode is \textbf{operating in reverse breakdown}):
+			\[v_D + i_DR_{Th} + V_{Th} = 0\] \medbreak
+
+			From this KVL equation, the equation for $v_D$:
+			\[v_D = -V_{Th} - i_DR_{Th}\]
+
+			Note that $V_L = V_D$ and $I_S = \frac{V_L}{R_L} + i_D$ since $R_L$ and the diode are in parallel. Then, by either using the equations above or performing load line analysis with $V_{Th}$ and $R_{Th}$ forming the line intersecting with the diode's characteristic, determine the diode's Q-point.
+
+			\subsubsection{Ex. voltage regulator (varying load)}
+				If $V_{SS} = \qty{24}{\volt}$, $R = \qty{1.2}{\kilo\ohm}$, and $R_L = \qty{6}{\kilo\ohm}; \qty{1.2}{\kilo\ohm}$, find $I_S$ and $V_L$ using the Zener characteristic ($V_Z$ rated at \qty{10}{\volt}). \medbreak
+				
+				\textbf{Note}: The varying current demand here is represented by different values of $R_L$. Since $V_Z = \qty{10}{\volt}$, $I_{\qty{6}{\kilo\ohm}} = \qty{1.67}{\milli\ampere}$ and $I_{\qty{1.2}{\kilo\ohm}} = \qty{8.33}{\milli\ampere}$. \bigbreak
+
+				\textbf{Solution}: First solve for the Thevenin equivalents of both loads:
+				\begin{gather*}
+					V_{Th} = V_{SS}\frac{R_L}{R + R_L} = \qty{20}{\volt}; \qty{12}{\volt} \\
+					R_{Th} = \frac{RR_L}{R + R_L} = \qty{1}{\kilo\ohm}; \qty{0.6}{\kilo\ohm}
+				\end{gather*}
+
+				With the $V_{Th}$ and $R_{Th}$ obtained for each load, solve for the load currents to be used in load line analysis:
+				\begin{gather*}
+					I_{\qty{6}{\kilo\ohm}} = \frac{\qty{20}{\volt}}{\qty{1}{\kilo\ohm}} = \qty{20}{\milli\ampere} \\
+					I_{\qty{1.2}{\kilo\ohm}} = \frac{\qty{12}{\volt}}{\qty{0.6}{\kilo\ohm}} = \qty{20}{\milli\ampere}
+				\end{gather*}
+				
+				Then, with the $V_{Th}$ and $I$ values and the Zener characteristic, determine the Q-point for each load (black line for $\qty{6}{\kilo\ohm}$, red line for $\qty{1.2}{\kilo\ohm}$):
+				\begin{figure}[h]
+					\includegraphics[scale=0.65]{images/zener_ex1.png}
+					\centering
+				\end{figure}
+
+				From this, we can see that for $R_L = \qty{6}{\kilo\ohm}$, $v_D = \qty{10}{\volt}$and $i_D = \qty{10}{\milli\ampere}$ and for $R_L = \qty{1.2}{\kilo\ohm}$, $v_D \approx \qty{9.5}{\volt}$and $i_D \approx \qty{5}{\milli\ampere}$. \medbreak
+
+				Remember that $V_L = V_D$ and $I_S = \frac{V_L}{R_L} + i_D$. Thus, for $R_L = \qty{6}{\kilo\ohm}$:
+				\begin{gather*}
+					V_L = \qty{10}{\volt} \\
+					I_S = \frac{\qty{10}{\volt}}{\qty{6}{\kilo\ohm}} + \qty{10}{\milli\ampere} = \qty{11.67}{\milli\ampere}
+				\end{gather*}
+
+				And for $R_L = \qty{1.2}{\kilo\ohm}$:
+				\begin{gather*}
+					V_L = \qty{9.5}{\volt} \\
+					I_S = \frac{\qty{9.5}{\volt}}{\qty{1.2}{\kilo\ohm}} + \qty{5}{\milli\ampere} = \qty{12.92}{\milli\ampere}
+				\end{gather*}
+
+			\subsubsection{Ex. voltage regulator (ideal characteristics)}
+				Find $v_o$ for load current demands: $i_L = \qty{0}{\ampere}, \qty{30}{\milli\ampere}, \qty{80}{\milli\ampere}$ using the ideal Zener characteristic and $V_Z = \qty{10}{\volt}$:
+				\begin{figure}[h]
+					\includegraphics[scale=0.58]{images/zener_ex2.png}
+					\centering
+				\end{figure} \bigbreak
+
+				\textbf{Solution}: Since the Zener diode here is ideal, there is no need to perform load line analysis; any combination of $V_{Th} \geq \qty{10}{\volt}$ and $\frac{V_{Th}}{R_{Th}}$ will cause the diode (and consequently the load) to operate at \qty{10}{\volt}, as long as $i_L$ does not exceed the maximum current the circuit can supply; this can be solved for by KVL on the leftmost loop:
+				\begin{gather*}
+					-15 + 100I_S + 10 = 0 \\
+					100I_S = 5 \\
+					I_S = \qty{50}{\milli\ampere}
+				\end{gather*}
+
+				Thus, $v_o = \qty{10}{\volt}$ for $i_L = \qty{0}{\ampere}, \qty{30}{\milli\ampere}$. But what about $i_L = \qty{80}{\milli\ampere}$, where \textbf{$i_L > I_S$}? We know that the current of the $\qty{100}{\ohm}$ resistor splits between the diode and the load, so to supply enough current to the load, $I_{\qty{100}{\ohm}} = I_S \geq \qty{80}{\milli\ampere}$. For this to happen, $V_{\qty{100}{\ohm}}$ must increase from its original $\qty{5}{\volt}$:
+				\begin{align*}
+					V_{\qty{100}{\ohm}} &= \qty{80}{\milli\ampere} \cdot \qty{100}{\ohm} \\
+										&= \qty{8}{\volt}
+				\end{align*}
+
+				But since $V_{\qty{100}{\ohm}}$ increased by $\qty{3}{\volt}$, by KVL, the voltage of the diode (and consequently the load) must decrease by $\qty{3}{\volt}$. Thus, $v_o = \qty{7}{\volt}$ for $i_L = \qty{80}{\milli\ampere}$.
+		
+		\subsection{Wave-shaping circuits}
+			Also got lazy here :(
+		\subsection{Light-emitting diodes}
+			\begin{center}
+				\scalebox{0.75}{\begin{tikzpicture}[transform shape]
+					% Paths, nodes and wires:
+					\draw (-2, -0) to[full led] (2, -0);
+				\end{tikzpicture}}
+				\captionof{figure}{LED.}
+			\end{center}
+
+			LEDs are diodes that \textbf{emit light} when forward-biased. This phenomenon of emitting light in response to electric current is called \textbf{electroluminescence}.
+
+			\subsubsection{LED forward voltage and current}
+				% \begin{figure}[h]
+				% 	\includegraphics[scale=0.4]{images/led_forward-voltages.png}
+				% 	\centering
+				% 	\caption{LED colors and their $V_F$ values.}
+				% \end{figure}
+
+				% The $V_F$ values go from lowest to highest following the order of the colors of the rainbow; \textbf{lowest for (infra)red} and highest for \textbf{(ultra)violet}. The lower the color's wavelength (and the higher its energy), the higher the $V_F$.
+
+			% \subsubsection{LED current vs forward voltage}
+				\begin{figure}[h]
+					\includegraphics[scale=0.5]{images/led_current-vs-vf.png}
+					\centering
+					\caption{LED current vs $V_F$.}
+				\end{figure}
+
+				LEDs typically operate at about $\qty{10}{\milli\ampere}$ to $\qty{20}{\milli\ampere}$. There is a tradeoff between brightness and lifespan; higher brightness (higher operating current) means shorter lifespan and vice versa.
+			
+			\subsubsection{LED circuits}
+				\begin{figure}[h]
+					\includegraphics[scale=0.5]{images/led_series-circuit.png}
+					\centering
+					\caption{A simple series LED circuit.}
+				\end{figure}
+
+				To properly power a LED without burning it up, a series resistor with the correct resistance value must used. To calculate the resistor's value:
+				\[R_S = \frac{V_S - V_F}{I_F}\]
+
+				If the obtained $R_S$ value is not a readily available resistor, pick the \textbf{nearest (higher) value}; ex. if $R_S = \qty{320}{\ohm}$, use a $\qty{330}{\ohm}$ resistor. Picking the lower value would cause higher $I_F$ than intended, which would shorten the LED's lifespan. \bigbreak
+
+				\textbf{Question}: How do you power 3 LEDs of different colors if their total $V_F$ is greater than your available $V_S$? \medbreak
+
+				Since $\sum V_F > V_S$, simply \textbf{wiring the LEDs in series would not work} since the source voltage is not enough to overcome their combined forward voltage drops. Thus, they must be wired in parallel.
+
+				But the way LEDs (and diodes in general) in parallel work is that the voltage across all parallel branches gets \textbf{clamped by the LED with the lowest $V_F$}, and this LED hogs all the current, leaving very little voltage and current for the other LEDs. This can be fixed by wiring a \textbf{ballast resistor} for each LED, then applying the principles for a series LED-resistor combination from the example above for each branch (since parallel branches have equal voltage).
+
+		\subsection{Other diodes}
+			\subsubsection{Varactor diodes}
+				Junction capacitance $C_j$ is present in \textbf{all reverse-biased diodes}  because of the depletion region. This capacitance is optimized in varactor diodes, allowing their capacitance to be \textbf{inversely proportional} with the applied \textbf{reverse voltage}. Thus, they are also called \textbf{voltage-variable capacitance diodes}.
+
+				Varactor diodes are commonly used in electronic tuning (e.g., in FM radios and televisions) and frequency modulation.
+			
+			\subsubsection{Schottky diodes}
+				Also called \textbf{hot-carrier diodes}. While varactor diodes are designed to optimize junction capacitance, Schottky diodes are designed to minimize this capacitance. Thus, Schottky diodes are able to \textbf{switch between on and off much faster than conventional diodes}.
+
+				These diodes are used in \textbf{high-frequency switching applications} such as rectification of high-frequency AC in Switched-Mode Power Supply technology, allowing ferrite core transformers (which are much smaller in size compared to regular iron core transformers but can only work with high-frequency AC) to be used; this significantly reduces the size and weight of power supplies.
+	
+	\vspace{5em}
+	\section{Bipolar Junction Transistor (WIP)}
+		\begin{center}
+			\begin{tikzpicture}[transform shape]
+				% Paths, nodes and wires:
+				\node[npn] at (-1, -0){};
+				\node[pnp] at (0.998, 0){};
+			\end{tikzpicture}
+			\captionof{figure}{NPN (left) and PNP (right) BJTs.}
+		\end{center}
+		
+		The BJT is a \textbf{three-layer} semiconductor device. It has two types based on layer construction: \textbf{NPN} and \textbf{PNP}, consisting of two n-type and one p-type layers of material and two p-type and one n-type layers of material, respectively.
+
+		It has three parts: base (left/middle), collector (top), and emitter (bottom). Each of the three BJT configurations is achieved based on the combinations of being forward- and reversed-bias of these terminals.
+
+		\subsection{BJT configurations}
+			\subsubsection{Common Base (CB)}
+			\subsubsection{Common Emitter (CE)}
+			\subsubsection{Common Collector (CC)}
+		
+		\subsection{BJT biasing}
+			Note: $V_{B} = \qty{0.7}{\volt}$ unless stated otherwise. Also note that these circuits are in \textbf{Common Emitter} configuration; thus, relevant equations:
+			\begin{gather*}
+				I_C = \beta I_B \\
+				V_{CE} = V_C - V_E \\
+				V_{BE} = V_B - V_E
+			\end{gather*}
+
+			\subsubsection{Fixed-bias circuit}
+				\begin{figure}[h]
+					\includegraphics[scale=0.7]{images/bjt_fixed-bias-circuit.png}
+					\centering
+					\caption{Fixed-bias circuit.}
+				\end{figure}
+
+				This is the \textbf{simplest configuration} for biasing, requiring the least number of components and only needing to change $R_B$ to change the operating point. Despite this, it is \textbf{unreliable} because the Q-point is unstable with temperature, $V_{cc}$, and the specific BJT used; when the BJT is changed, $\beta$ will change, causing the Q-point to change. \medbreak
+
+				From the KVL equation for the path of $I_B$ to ground:
+				\begin{gather*}
+					V_{CC} = I_BR_B + V_{BE} \\
+					I_B = \frac{V_{CC} - V_{BE}}{R_B}
+				\end{gather*}
+
+				From the KVL equation for the path of $I_C$ to ground:
+				\begin{gather*}
+					V_{CC} = I_CR_C + V_{CE} \\
+					V_{CE} = V_{CC} - I_CR_C
+				\end{gather*}
+
+				If the BJT is in the saturation region ($V_{CE} \approx \qty{0}{\volt}$):
+				\[I_{C_{sat}} = \frac{V_{CC}}{R_C}\]
+
+				Note that for the fixed-bias circuit, $V_E = \qty{0}{\volt}$ because the emitter is directly connected to ground; thus:
+				\begin{align*}
+					V_{BE} &= V_B - V_E \\
+						   &= V_B - \qty{0}{\volt} \\
+						   &= V_B
+				\end{align*}
+				
+			\subsubsection{Emitter-stabilized bias circuit}
+				\begin{figure}[h]
+					\includegraphics[scale=0.75]{images/bjt_emitter-stabilized.png}
+					\centering
+					\caption{Emitter-stabilized bias circuit.}
+				\end{figure}
+
+				This is the exact same circuit as the fixed-bias circuit, but with an \textbf{added resistor $R_E$ to the emitter}, improving the BJT's stability, though this bias still depends on $\beta$.
+
+				From the KVL equation for the path of $I_B$ to ground:
+				\begin{gather*}
+					V_{CC} = I_BR_B + V_{BE} + I_ER_E \\
+					I_BR_B = V_{CC} - V_{BE} - I_ER_E \\
+					I_B = \frac{V_{CC} - V_{BE}}{R_B + (\beta + 1) R_E}
+				\end{gather*}
+
+				From the KVL equation for the path of $I_C$ to ground:
+				\begin{gather*}
+					V_{CC} = I_CR_C + V_{CE} + I_ER_E \\
+					V_{CE} = V_{CC} - I_CR_C - I_ER_E
+				\end{gather*}	
+
+			\subsubsection{Voltage-divider bias circuit}
+				\begin{figure}[h]
+					\includegraphics[scale=0.75]{images/bjt_voltage-divider.png}
+					\centering
+					\caption{Voltage-divider bias circuit.}
+				\end{figure}
+
+				Unlike the emitter-stabilized circuit whose bias still depends on $\beta$, in this circuit, \textbf{currents and voltages are almost independent of $\beta$}.
+
+	\clearpage
+	\nocite{*}
+	\bibliographystyle{apalike-numeric}
+	\bibliography{references}
+\end{document}
