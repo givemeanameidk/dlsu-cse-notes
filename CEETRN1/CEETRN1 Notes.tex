@@ -24,6 +24,46 @@
     \clearpage
 
     \section{Electrical Fundamentals}
+        \subsection{What is an electrical circuit?}
+            An \textbf{electrical circuit} is a system of components that form a \textbf{complete path} for electrical charge to \textbf{flow through} and \textbf{return} from its source.
+
+            Properties of a circuit include \textbf{current}, \textbf{voltage}, \textbf{resistance}, and \textbf{power}. In AC, include frequency, period, capacitance, and inductance.
+            
+            \subsubsection{Current}
+                Current is the actual "substance" (electrical charge) that flows in a circuit, measured in \textbf{Amperes ($A$)}. Current flows from negative to positive.
+
+                ...But, since we're engineers, we use \textbf{conventional current} where current flows from \textbf{positive to negative}. Don't worry, the math stays the same!
+            \subsubsection{Voltage}
+                Voltage is the "force" that \textbf{pushes electrical charge} (current) through a circuit, measured in \textbf{Volts ($V$)}. It is also called electromotive force (EMF).
+
+                Although sometimes called a force, it is actually the electrical \textbf{potential difference} between \textbf{two points}. This is why voltage is always measured relative to a \textbf{reference point} or baseline (\qty{0}{\volt}/ground).
+
+            \subsubsection{Resistance}
+                Resistance is the opposition to the flow of current in a circuit, measured in \textbf{Ohms ($\Omega$)}.
+                
+        \subsection{Ohm's law}
+            This governs the relationship between \textbf{voltage}, \textbf{current}, and \textbf{resistance}. The formulas for $I$ and $R$ can simply be derived from this equation:
+            \[V = IR\]
+            
+        \subsection{Power and energy}
+            Electrical power is measured in Watts ($W$), and defined as
+            \[P = VI\]
+
+            Substituting using Ohm's law, we can also say that:
+            \[P = I^2R\]
+            \[P = \frac{V^2}{R}\]
+            
+        \subsection{Series and parallel}
+            \subsubsection{Nodes in a circuit}
+                To understand the definitions of series and parallel in a circuit, it is important to understand what nodes are in a circuit. A \textbf{node} is a point in a circuit where \textbf{two or more terminals of circuit elements meet}.
+                
+                It is possible for all two terminals of a circuit element to be connected to the same node. In this case, it is \textbf{shorted}; there is no potential difference from one terminal of the component to its other terminal.
+            
+            \subsubsection{Series configuration}
+                Circuit elements are in \textbf{series} if they share only \textbf{one node}; current only has \textbf{one path} to flow through.
+                
+            \subsubsection{Parallel configuration}
+                Circuit elements are in \textbf{parallel} if they share \textbf{two nodes}; current can flow through \textbf{multiple paths}.
 
     \section{DC Analysis}
         \subsection{Resistor network simplification}
