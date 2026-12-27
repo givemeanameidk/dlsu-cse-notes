@@ -1,0 +1,53 @@
+\documentclass[a4paper]{article}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{indentfirst}
+\usepackage[numbers]{natbib}
+\usepackage[labelsep=period, labelfont=bf]{caption}
+\usepackage{circuitikz}
+\usepackage{lipsum}
+
+\title{CEETRN1 Notes}
+\author{Paul John Placer \and ???}
+\date{January 2027}
+
+% Document settings
+\counterwithin{figure}{section}
+
+
+\begin{document}
+    \maketitle
+    \tableofcontents
+
+    \clearpage
+
+    \section{Electrical Fundamentals}
+
+    \section{DC Analysis}
+        \subsection{Resistor network simplification}
+        \subsection{Kirchoff's laws}
+        \subsection{Voltage and current division}
+        \subsection{Mesh analysis}
+        % \subsection{Nodal analysis}
+        \subsection{Superposition}
+        \subsection{Thevenin's theorem}
+        \subsection{Practical stuff}
+
+    \section{AC Analysis}
+        \subsection{Sinusoidal alternating waveforms}
+        \subsection{Phasors}
+        \subsection{AC electricity in our house and lives}
+        
+    \section{The AC to DC bridge}
+        \subsection{Semiconductor theory and history}
+        \subsection{Diodes}
+
+    \clearpage
+        
+    \nocite{*}
+    % \bibliographystyle{apalike-numeric}
+    \bibliographystyle{apalike}
+    \bibliography{references}
+\end{document}
