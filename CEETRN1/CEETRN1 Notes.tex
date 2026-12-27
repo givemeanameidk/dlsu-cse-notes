@@ -67,6 +67,22 @@
 
     \section{DC Analysis}
         \subsection{Resistor network simplification}
+            \subsubsection{Series resistors}
+            The equivalent resistance of resistors in series is simply the sum of the individual resistances:
+            \[R_{eq} = R_1 + R_2 + ... + R_n\]
+
+        \subsubsection{Parallel resistors}
+            The equivalent resistance of resistors in parallel is the reciprocal of the sum of the reciprocals of the individual resistances:
+            \[R_{eq} = \frac{1}{\frac{1}{R_1} + \frac{1}{R_2} + ... + \frac{1}{R_n}}\]
+
+            For \textbf{two resistors} in parallel, a simplified formula can be used:
+            \[R_{eq} = \frac{R_1 \cdot R_2}{R_1 + R_2}\]
+
+        \subsubsection{A combination of both}
+            For a circuit with \textbf{both series and parallel networks}, the general rule is to first simplify the parallel resistor/s into a single series resistor, and then simplify the resulting series connection.
+
+            If this results in another parallel resistor network appearing, repeat the process until you end up with a single resistor, which gives the equivalent resistance of the circuit.
+            
         \subsection{Kirchoff's laws}
         \subsection{Voltage and current division}
         \subsection{Mesh analysis}
